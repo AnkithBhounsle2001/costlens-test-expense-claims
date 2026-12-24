@@ -1,0 +1,12 @@
+# Local settings and state: these hold the account ID, the email and resource details
+terraform.tfvars
+backend.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform/
+
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
