@@ -64,7 +64,7 @@
       <text x="1625" y="705">Monitoring</text>
     </g>
     <g font-size="27" font-weight="700" fill="#111827">
-      <text x="605" y="296">Ingress</text>
+      <text x="605" y="296">API service</text>
       <text x="980" y="296">Claims API</text>
       <text x="1250" y="466">Receipt worker</text>
       <text x="980" y="646">Claims database</text>
@@ -75,7 +75,7 @@
       <text x="605" y="676" fill="#a3195b">Kubernetes CronJob</text>
       <text x="1625" y="276" fill="#b45309">Container Registry</text>
       <text x="1625" y="736" fill="#0f766e">Log Analytics</text>
-      <text x="605" y="328" fill="#6d28d9">App routing (NGINX)</text>
+      <text x="605" y="328" fill="#6d28d9">Kubernetes Service</text>
       <text x="980" y="328" fill="#b45309">Deployment</text>
       <text x="1250" y="498" fill="#b45309">Deployment, KEDA 0–3</text>
       <text x="980" y="678" fill="#2450b5">PostgreSQL StatefulSet</text>
@@ -86,7 +86,7 @@
       <text x="605" y="706">nightly, CSV to Blob</text>
       <text x="1625" y="306">Basic, Arm images</text>
       <text x="1625" y="766">Container Insights, 30 days</text>
-      <text x="605" y="358">internal, not on the internet</text>
+      <text x="605" y="358">ClusterIP, not on the internet</text>
       <text x="980" y="358">takes claims and receipts</text>
       <text x="1250" y="528">checks receipts</text>
       <text x="980" y="708">on an 8 GiB Azure disk</text>

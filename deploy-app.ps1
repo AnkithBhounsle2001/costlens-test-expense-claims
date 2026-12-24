@@ -25,8 +25,12 @@ New-Item -ItemType Directory -Force (Join-Path $build "overlay") | Out-Null
 # hang waiting for it. If the build fails, read its log with `az acr task logs --registry <name> --run-id <id>`.
 $tags = az acr repository show-tags --name $registry --repository claims -o tsv 2>$null
 if ($tags -notcontains $tag) {
-  $runId = az acr build --registry $registry --platform linux/arm64 --image "claims:$tag" --no-wait --query runId -o tsv (Join-Path $PSScriptRoot "src")
+  az acr build --registry $registry --platform linux/arm64 --image "claims:$tag" --no-wait (Join-Path $PSScriptRoot "src")
   Assert-Ok "Queuing the image build"
+  # With --no-wait, az doesn't print the run ID, so take the registry's newest run. (Filtering by image fails until the
+  # build has pushed it.)
+  $runId = az acr task list-runs --registry $registry --top 1 --query "[0].runId" -o tsv
+  if (-not $runId) { throw "Could not find the image build that was just queued." }
   do {
     Start-Sleep -Seconds 15
     $status = az acr task show-run --registry $registry --run-id $runId --query status -o tsv
