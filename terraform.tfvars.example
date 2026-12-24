@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and fill in. That file is ignored by git.
+subscription_id = "<subscription ID>"
+budget_email    = "<your work email>"
+monthly_budget  = 20000 # in the subscription's billing currency
+
+# If your access covers only one existing resource group:
+# create_resource_group = false
+# resource_group_name   = "<resource group name>"

@@ -1,0 +1,6 @@
+# Copy to backend.hcl and fill in. That file is ignored by git.
+subscription_id      = "<subscription ID>"
+resource_group_name  = "finops-costlens-tfstate"
+storage_account_name = "<state storage account name>"
+container_name       = "tfstate"
+key                  = "expense-claims.tfstate" # one file per architecture

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1830" height="930" viewBox="0 0 1830 930" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+    <marker id="side" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6675"/></marker>
+  </defs>
+  <rect width="1830" height="930" fill="#ffffff"/>
+
+  <text x="40" y="58" font-size="38" font-weight="700" fill="#111827">Expense Claims on Azure: Kubernetes test architecture</text>
+  <text x="40" y="96" font-size="23" fill="#4b5563">AKS with queue-driven autoscaling, an in-cluster database and Azure Storage in one Azure subscription</text>
+
+  <rect x="40" y="126" width="1750" height="770" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="64" y="164" font-size="22" font-weight="600" fill="#334155">Azure subscription, resource group finops-costlens-expense-claims, region Central India</text>
+  <rect x="70" y="185" width="1374" height="635" rx="12" fill="#ffffff" stroke="#326ce5" stroke-width="2"/>
+  <text x="95" y="222" font-size="21" font-weight="600" fill="#2453b3">AKS cluster, Free tier: 2 Arm nodes in zones 1 and 2, namespace claims</text>
+
+  <!-- supporting arrows -->
+  <g fill="none" stroke="#5b6675" stroke-width="2.5" stroke-dasharray="8 6">
+    <path d="M365 315H466" marker-end="url(#side)"/>
+    <path d="M740 665H841" marker-end="url(#side)"/>
+    <path d="M1486 265H1448" marker-end="url(#side)"/>
+    <path d="M1444 725H1486" marker-end="url(#side)"/>
+  </g>
+  <!-- main arrows -->
+  <g fill="none" stroke="#1f2937" stroke-width="4">
+    <path d="M740 315H841" marker-end="url(#main)"/>
+    <path d="M1115 350H1625V416" marker-end="url(#main)"/>
+    <path d="M980 380V596" marker-end="url(#main)"/>
+    <path d="M1486 495H1389" marker-end="url(#main)"/>
+    <path d="M1250 550V665H1119" marker-end="url(#main)"/>
+  </g>
+  <g font-size="19" fill="#1f2937">
+    <text x="417" y="300" text-anchor="middle">10 req/min</text>
+    <text x="790" y="300" text-anchor="middle">/claims</text>
+    <text x="1300" y="338" text-anchor="middle">receipt + job</text>
+    <text x="995" y="495">saves claim</text>
+    <text x="1414" y="482" text-anchor="middle">job</text>
+    <text x="1185" y="652" text-anchor="middle">result</text>
+    <text x="790" y="650" text-anchor="middle">reads</text>
+    <text x="1434" y="254" text-anchor="end">pulls images</text>
+    <text x="1434" y="712" text-anchor="end">logs, usage</text>
+  </g>
+
+  <!-- supporting boxes -->
+  <g fill="#ffffff" stroke="#94a3b8" stroke-width="2">
+    <rect x="95" y="250" width="270" height="130" rx="10"/>
+    <rect x="470" y="600" width="270" height="130" rx="10"/>
+    <rect x="1490" y="200" width="270" height="130" rx="10"/>
+    <rect x="1490" y="660" width="270" height="130" rx="10"/>
+  </g>
+  <!-- main boxes -->
+  <g stroke-width="4">
+    <rect x="470" y="250" width="270" height="130" rx="10" fill="#f5f0ff" stroke="#7c3aed"/>
+    <rect x="845" y="250" width="270" height="130" rx="10" fill="#fff5eb" stroke="#d9660a"/>
+    <rect x="1115" y="420" width="270" height="130" rx="10" fill="#fff5eb" stroke="#d9660a"/>
+    <rect x="845" y="600" width="270" height="130" rx="10" fill="#eef4ff" stroke="#2f5fd0"/>
+    <rect x="1490" y="420" width="270" height="150" rx="10" fill="#eef4ff" stroke="#2f5fd0"/>
+  </g>
+
+  <g text-anchor="middle">
+    <g font-size="25" font-weight="700" fill="#111827">
+      <text x="230" y="295">Load generator</text>
+      <text x="605" y="645">Monthly report</text>
+      <text x="1625" y="245">Container images</text>
+      <text x="1625" y="705">Monitoring</text>
+    </g>
+    <g font-size="27" font-weight="700" fill="#111827">
+      <text x="605" y="296">Ingress</text>
+      <text x="980" y="296">Claims API</text>
+      <text x="1250" y="466">Receipt worker</text>
+      <text x="980" y="646">Claims database</text>
+      <text x="1625" y="468">Receipts + queue</text>
+    </g>
+    <g font-size="21" font-weight="600">
+      <text x="230" y="326" fill="#a3195b">Kubernetes CronJob</text>
+      <text x="605" y="676" fill="#a3195b">Kubernetes CronJob</text>
+      <text x="1625" y="276" fill="#b45309">Container Registry</text>
+      <text x="1625" y="736" fill="#0f766e">Log Analytics</text>
+      <text x="605" y="328" fill="#6d28d9">App routing (NGINX)</text>
+      <text x="980" y="328" fill="#b45309">Deployment</text>
+      <text x="1250" y="498" fill="#b45309">Deployment, KEDA 0–3</text>
+      <text x="980" y="678" fill="#2450b5">PostgreSQL StatefulSet</text>
+      <text x="1625" y="502" fill="#2450b5">Azure Storage</text>
+    </g>
+    <g font-size="19" fill="#4b5563">
+      <text x="230" y="356">weekdays, 9 am to 7 pm IST</text>
+      <text x="605" y="706">nightly, CSV to Blob</text>
+      <text x="1625" y="306">Basic, Arm images</text>
+      <text x="1625" y="766">Container Insights, 30 days</text>
+      <text x="605" y="358">internal, not on the internet</text>
+      <text x="980" y="358">takes claims and receipts</text>
+      <text x="1250" y="528">checks receipts</text>
+      <text x="980" y="708">on an 8 GiB Azure disk</text>
+      <text x="1625" y="534">Blob for receipts</text>
+      <text x="1625" y="558">Queue for receipt jobs</text>
+    </g>
+  </g>
+
+  <!-- key -->
+  <g font-size="20" fill="#334155">
+    <path d="M80 862H140" stroke="#1f2937" stroke-width="4" marker-end="url(#main)"/>
+    <text x="158" y="869">Main path: claims and receipt jobs</text>
+    <path d="M520 862H580" stroke="#5b6675" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#side)"/>
+    <text x="598" y="869">Supporting: test traffic, report, images, logs</text>
+    <text x="1750" y="869" text-anchor="end"><tspan font-weight="600">Tags:</tspan> 8 mandatory tags, including product = expense-claims</text>
+  </g>
+</svg>

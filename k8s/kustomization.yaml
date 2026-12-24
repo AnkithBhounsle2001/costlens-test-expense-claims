@@ -1,0 +1,14 @@
+# Everything in the claims namespace. deploy-app.ps1 sets the image and creates the Secrets
+# (claims-db, claims-storage, acr-pull) before applying this.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: claims
+resources:
+  - namespace.yaml
+  - database.yaml
+  - api.yaml
+  - worker.yaml
+  - ingress.yaml
+  - loadgen.yaml
+  - report.yaml
+  - backfill.yaml

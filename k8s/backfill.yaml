@@ -1,0 +1,58 @@
+# One-off receipt backfill. The Job removes itself 10 minutes after it finishes.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: receipt-backfill-scratch
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: managed-csi-premium
+  resources:
+    requests:
+      storage: 32Gi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: receipt-backfill
+spec:
+  ttlSecondsAfterFinished: 600
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      imagePullSecrets:
+        - name: acr-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: backfill
+          image: claims
+          args: ["backfill.py"]
+          env:
+            - name: STORAGE_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef:
+                  name: claims-storage
+                  key: connection-string
+            - name: SCRATCH_DIR
+              value: /scratch
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: scratch
+              mountPath: /scratch
+      volumes:
+        - name: scratch
+          persistentVolumeClaim:
+            claimName: receipt-backfill-scratch

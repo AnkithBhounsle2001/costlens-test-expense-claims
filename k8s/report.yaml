@@ -1,0 +1,48 @@
+# Nightly at 1:30 am IST.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: monthly-report
+spec:
+  schedule: "30 1 * * *"
+  timeZone: Asia/Kolkata
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: Never
+          imagePullSecrets:
+            - name: acr-pull
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+          containers:
+            - name: report
+              image: claims
+              args: ["report.py"]
+              env:
+                - name: DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: claims-db
+                      key: password
+                - name: STORAGE_CONNECTION_STRING
+                  valueFrom:
+                    secretKeyRef:
+                      name: claims-storage
+                      key: connection-string
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  memory: 256Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]

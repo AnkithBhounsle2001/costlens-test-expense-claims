@@ -1,0 +1,74 @@
+# KEDA sets the number of copies from the queue's length, so the Deployment leaves replicas unset.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: receipt-worker
+spec:
+  selector:
+    matchLabels:
+      app: receipt-worker
+  template:
+    metadata:
+      labels:
+        app: receipt-worker
+    spec:
+      imagePullSecrets:
+        - name: acr-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: worker
+          image: claims
+          args: ["worker.py"]
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: claims-db
+                  key: password
+            - name: STORAGE_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef:
+                  name: claims-storage
+                  key: connection-string
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 768Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: receipt-queue
+spec:
+  secretTargetRef:
+    - parameter: connection
+      name: claims-storage
+      key: connection-string
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: receipt-worker
+spec:
+  scaleTargetRef:
+    name: receipt-worker
+  minReplicaCount: 0
+  maxReplicaCount: 3
+  pollingInterval: 30
+  cooldownPeriod: 120
+  triggers:
+    - type: azure-queue
+      metadata:
+        queueName: receipt-jobs
+        queueLength: "5"
+      authenticationRef:
+        name: receipt-queue

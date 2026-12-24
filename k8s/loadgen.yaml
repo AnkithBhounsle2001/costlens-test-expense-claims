@@ -1,0 +1,41 @@
+# Test traffic through the ingress: every minute on weekdays, 9:00 to 18:59 IST.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: loadgen
+spec:
+  schedule: "* 9-18 * * 1-5"
+  timeZone: Asia/Kolkata
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 50
+      template:
+        spec:
+          restartPolicy: Never
+          imagePullSecrets:
+            - name: acr-pull
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+          containers:
+            - name: loadgen
+              image: claims
+              args: ["loadgen.py"]
+              env:
+                - name: API_URL
+                  value: http://nginx.app-routing-system.svc.cluster.local
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  memory: 128Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
