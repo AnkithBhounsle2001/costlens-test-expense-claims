@@ -76,10 +76,12 @@ def decide(claim, receipt_text):
 
 
 def report_csv(rows):
-    """Rows of (team, status, count, total paise) as CSV, with rupees for people to read."""
+    """Rows of (team, status, count, total paise) as CSV, with rupees for people to read. PostgreSQL returns sums as
+    Decimal, so totals are made whole integers first."""
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(["team", "status", "claims", "total_paise", "total_inr"])
     for team, status, count, total in rows:
+        total = int(total)
         writer.writerow([team, status, count, total, rupees(total)])
     return out.getvalue()

@@ -82,8 +82,8 @@ run "cluster_is_free_tier_internal_and_monitored" {
   }
 
   assert {
-    condition     = azurerm_kubernetes_cluster.main.web_app_routing[0].default_nginx_controller == "Internal"
-    error_message = "The ingress controller could get a public IP."
+    condition     = length(azurerm_kubernetes_cluster.main.web_app_routing) == 0
+    error_message = "An ingress controller adds a load balancer that the app doesn't need."
   }
 
   assert {

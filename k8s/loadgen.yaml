@@ -1,4 +1,4 @@
-# Test traffic through the ingress: every minute on weekdays, 9:00 to 18:59 IST.
+# Test traffic to the API service: every minute on weekdays, 9:00 to 18:59 IST.
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -27,7 +27,7 @@ spec:
               args: ["loadgen.py"]
               env:
                 - name: API_URL
-                  value: http://nginx.app-routing-system.svc.cluster.local
+                  value: http://claims-api.claims.svc.cluster.local
               resources:
                 requests:
                   cpu: 50m

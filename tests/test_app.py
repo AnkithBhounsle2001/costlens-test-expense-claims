@@ -1,6 +1,7 @@
 """Claim rules, the API, the worker, the report, the backfill and the load generator."""
 import json
 import random
+from decimal import Decimal
 import threading
 import urllib.error
 import urllib.request
@@ -58,6 +59,11 @@ def test_decisions(receipt, amount, category, expected):
 def test_report_csv():
     text = claims.report_csv([("sales", "approved", 2, 3_000_00)])
     assert text == "team,status,claims,total_paise,total_inr\nsales,approved,2,300000,\"3,000.00\"\n"
+
+
+def test_report_csv_takes_the_decimal_sums_postgresql_returns():
+    text = claims.report_csv([("sales", "approved", 2, Decimal("300000"))])
+    assert text.endswith("sales,approved,2,300000,\"3,000.00\"\n")
 
 
 # API

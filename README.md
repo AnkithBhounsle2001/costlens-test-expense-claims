@@ -7,11 +7,11 @@ each receipt against the claim and the expense policy, and a nightly job writes 
 
 | Part | Kubernetes / Azure | File |
 |---|---|---|
-| Cluster: Free tier, one node pool over zones 1 and 2, KEDA, application routing (internal NGINX), Container Insights | Azure Kubernetes Service | `aks.tf` |
+| Cluster: Free tier, one node pool over zones 1 and 2, KEDA, Container Insights | Azure Kubernetes Service | `aks.tf` |
 | App image, built in Azure for Arm | Azure Container Registry, Basic | `aks.tf`, `src/Dockerfile` |
 | Receipts, reports and the receipt job queue | Azure Storage: blobs and a queue | `main.tf` |
 | Pod logs, and CPU and memory use per container | Log Analytics with a Container Insights data collection rule | `monitoring.tf` |
-| Claims API | Deployment, Service, Ingress | `k8s/api.yaml`, `k8s/ingress.yaml`, `src/api.py` |
+| Claims API | Deployment and Service | `k8s/api.yaml`, `src/api.py` |
 | Receipt worker, 0 to 3 copies by queue length | Deployment and KEDA ScaledObject | `k8s/worker.yaml`, `src/worker.py` |
 | Claims database | PostgreSQL StatefulSet on an 8 GiB Azure disk | `k8s/database.yaml`, `src/store.py` |
 | Load generator, weekdays 9 am to 7 pm IST | CronJob | `k8s/loadgen.yaml`, `src/loadgen.py` |
@@ -21,7 +21,7 @@ each receipt against the claim and the expense policy, and a nightly job writes 
 
 ## API
 
-Reached through the ingress, only inside the cluster (`http://nginx.app-routing-system.svc.cluster.local`). Money is
+Reached only inside the cluster, at `http://claims-api.claims.svc.cluster.local`. Money is
 whole paise.
 
 | Request | Does |
@@ -35,8 +35,7 @@ category's limit: meals ₹2,000, travel ₹25,000, lodging ₹8,000, other ₹5
 
 ## Security
 
-- Nothing is reachable from the internet. The ingress controller has only an internal load balancer, and every
-  Service is `ClusterIP`.
+- Nothing is reachable from the internet: every Service is `ClusterIP` and there is no ingress.
 - Containers run as non-root, without privilege escalation and with all capabilities dropped. App containers have
   read-only file systems.
 - Secrets (the database password, the storage connection string and the registry pull credential) go from Terraform's

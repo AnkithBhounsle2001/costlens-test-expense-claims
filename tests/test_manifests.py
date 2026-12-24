@@ -35,8 +35,7 @@ def test_every_file_is_listed_in_the_kustomization():
 def test_nothing_is_exposed_outside_the_cluster():
     for service in by_kind("Service").values():
         assert service["spec"].get("type", "ClusterIP") == "ClusterIP", service["metadata"]["name"]
-    ingress = by_kind("Ingress")["claims"]
-    assert ingress["spec"]["ingressClassName"] == "webapprouting.kubernetes.azure.com"
+    assert not by_kind("Ingress")
 
 
 @pytest.mark.parametrize("name, spec", list(pod_specs()))

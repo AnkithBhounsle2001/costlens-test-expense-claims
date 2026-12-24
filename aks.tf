@@ -1,5 +1,4 @@
-# The AKS cluster: Free tier, one node pool over zones 1 and 2, with KEDA, the application routing add-on (managed
-# NGINX, internal only) and Container Insights. AKS builds and manages its own network, so no role assignments are needed.
+# The AKS cluster: Free tier, one node pool over zones 1 and 2, with KEDA and Container Insights. AKS builds and manages its own network, so no role assignments are needed.
 
 resource "azurerm_kubernetes_cluster" "main" {
   name                      = "aks-${var.product}"
@@ -44,11 +43,6 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   workload_autoscaler_profile {
     keda_enabled = true
-  }
-
-  web_app_routing {
-    dns_zone_ids             = []
-    default_nginx_controller = "Internal"
   }
 
   oms_agent {

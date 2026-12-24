@@ -87,5 +87,5 @@ class Store:
 
     def month_totals(self):
         return self.run(
-            "SELECT team, status, count(*), sum(amount_paise) FROM claims "
+            "SELECT team, status, count(*), sum(amount_paise)::bigint FROM claims "
             "WHERE created_at >= date_trunc('month', now()) GROUP BY team, status ORDER BY team, status", fetch="all")

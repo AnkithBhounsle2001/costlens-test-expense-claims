@@ -1,4 +1,4 @@
-"""Load generator: behaves like staff using Expense Claims. Each run sends 10 requests through the ingress.
+"""Load generator: behaves like staff using Expense Claims. Each run sends 10 requests to the API.
 The CronJob runs it every minute on weekdays, 9 am to 7 pm IST."""
 import json
 import logging

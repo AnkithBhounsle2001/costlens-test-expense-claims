@@ -4,6 +4,11 @@ kind: Deployment
 metadata:
   name: receipt-worker
 spec:
+  strategy:
+    # The nodes have little spare room, so replace one pod at a time instead of starting an extra one first.
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
   selector:
     matchLabels:
       app: receipt-worker
@@ -34,10 +39,10 @@ spec:
                   key: connection-string
           resources:
             requests:
-              cpu: 250m
-              memory: 512Mi
+              cpu: 150m
+              memory: 192Mi
             limits:
-              memory: 768Mi
+              memory: 384Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

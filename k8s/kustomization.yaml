@@ -8,7 +8,6 @@ resources:
   - database.yaml
   - api.yaml
   - worker.yaml
-  - ingress.yaml
   - loadgen.yaml
   - report.yaml
   - backfill.yaml
