@@ -1,8 +1,12 @@
 """Receipts, reports and the receipt job queue in Azure Storage, reached with the account's connection string."""
 import json
+import logging
 import os
 
 RECEIPTS, REPORTS, QUEUE = "receipts", "reports", "receipt-jobs"
+
+# The Azure SDK logs every HTTP request and response at INFO. Keep only its warnings, so the logs stay small.
+logging.getLogger("azure").setLevel(logging.WARNING)
 
 
 class Storage:

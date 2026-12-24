@@ -216,3 +216,9 @@ def test_store_creates_the_table_and_reconnects_after_a_failure():
     with pytest.raises(ConnectionError):
         db.ping()
     assert connections[0].closed and db.ping() and len(connections) == 2
+
+
+def test_azure_sdk_request_logging_is_off():
+    import logging
+    import storage
+    assert logging.getLogger("azure").getEffectiveLevel() == logging.WARNING
